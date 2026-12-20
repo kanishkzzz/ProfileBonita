@@ -35,6 +35,8 @@
       box-sizing: border-box
     }
 
+    @font-face{font-family:Virgil;src:url('./Virgil.woff2') format('woff2');font-display:swap}
+
     body {
       margin: 0;
       background: var(--page);
@@ -177,13 +179,65 @@
       background: var(--card)
     }
 
-    .portrait-flip { position:absolute;left:24px;top:-48px;width:112px;height:112px;perspective:700px;cursor:pointer;z-index:2 }
-    .portrait-flip__inner { position:relative;width:100%;height:100%;border-radius:50%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1) }
-    .portrait-flip.is-flipped .portrait-flip__inner { transform:rotateY(180deg) }
-    .portrait-flip__face { position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;border:5px solid var(--card);border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 3px 12px #10283c20 }
-    .portrait-flip__face img { width:100%;height:100%;object-fit:cover }
-    .portrait-flip__back { transform:rotateY(180deg);padding:10px;background:linear-gradient(145deg,#176c91,#17234a);color:#fff;text-align:center;font-size:12px;font-weight:750;line-height:1.25 }
-    .portrait-flip:focus-visible { outline:3px solid var(--blue);outline-offset:4px;border-radius:50% }
+    .portrait-flip {
+      position: absolute;
+      left: 24px;
+      top: -48px;
+      width: 112px;
+      height: 112px;
+      perspective: 700px;
+      cursor: pointer;
+      z-index: 2
+    }
+
+    .portrait-flip__inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transform-style: preserve-3d;
+      transition: transform .65s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .portrait-flip.is-flipped .portrait-flip__inner {
+      transform: rotateY(180deg)
+    }
+
+    .portrait-flip__face {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 5px solid var(--card);
+      border-radius: 50%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 3px 12px #10283c20
+    }
+
+    .portrait-flip__face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .portrait-flip__back {
+      transform: rotateY(180deg);
+      padding: 10px;
+      background: linear-gradient(145deg, #176c91, #17234a);
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 750;
+      line-height: 1.25
+    }
+
+    .portrait-flip:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px;
+      border-radius: 50%
+    }
 
     .identity {
       flex: 1;
@@ -192,6 +246,7 @@
     }
 
     .identity h1 {
+      font-family:Virgil,ui-sans-serif,system-ui,sans-serif;
       font-size: 22px;
       line-height: 1.2;
       margin: 0 0 3px;
@@ -237,9 +292,31 @@
       font-weight: 800;
       font-size: 14px
     }
-    a.social,a.link-dot{text-decoration:none}
-    .social svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    .link-dot svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+    a.social,
+    a.link-dot {
+      text-decoration: none
+    }
+
+    .social svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .link-dot svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
 
     .details {
       display: grid;
@@ -311,6 +388,7 @@
     }
 
     .panel-title {
+      font-family:Virgil,ui-sans-serif,system-ui,sans-serif;
       font-size: 13px;
       font-weight: 700;
       padding: 11px 14px;
@@ -419,8 +497,9 @@
     .bio h2,
     .experience h2,
     .portfolio h2 {
-      font-size: 12px;
-      margin: 0 0 10px
+      font-family:Virgil,ui-sans-serif,system-ui,sans-serif;
+      font-size: 14px;
+      margin: 10px 0
     }
 
     .bio p {
@@ -518,16 +597,94 @@
     .project:nth-child(6) {
       background: #fff0d4
     }
-    .portfolio-item{display:flex;flex-direction:column;align-items:stretch;justify-items:initial;text-align:left;height:auto;min-height:0;overflow:hidden}
-    .portfolio-section .portfolio-item{height:auto}
-    .portfolio-item__preview{height:112px;background:linear-gradient(135deg,#e8eef8,#cbd8ea);border-bottom:1px solid var(--line);overflow:hidden}
-    .portfolio-item__preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
-    .portfolio-item__info{padding:12px 13px}
-    .portfolio-item__title{margin:0;color:var(--ink);font-size:14px;line-height:1.25}
-    .portfolio-item__note{margin:4px 0 10px;color:var(--muted);font-size:11px}
-    .portfolio-item__links{display:flex;flex-wrap:wrap;gap:7px}
-    .portfolio-item__links a,.portfolio-item__links span{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:10px;text-decoration:none;background:var(--card)}
-    .portfolio-item__links a:hover{border-color:var(--blue);color:var(--blue)}
+
+    .portfolio-item {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-items: initial;
+      text-align: left;
+      height: auto;
+      min-height: 0;
+      overflow: hidden
+    }
+
+    .portfolio-section .portfolio-item {
+      height: auto
+    }
+
+    .portfolio-item__preview {
+      height: 112px;
+      background: linear-gradient(135deg, #e8eef8, #cbd8ea);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden
+    }
+
+    .portfolio-item__preview img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center
+    }
+
+    .portfolio-item__info {
+      padding: 12px 13px
+    }
+
+    .portfolio-item__title {
+      margin: 0;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.25
+    }
+
+    .portfolio-item__note {
+      margin: 4px 0 10px;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .portfolio-item__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px
+    }
+
+    .portfolio-item__links a,
+    .portfolio-item__links span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ink);
+      font-size: 10px;
+      text-decoration: none;
+      background: var(--card)
+    }
+
+    .portfolio-item__links a:hover {
+      border-color: var(--blue);
+      color: var(--blue)
+    }
+
+    .contact-panel{max-width:1084px;margin:18px auto 36px;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+    .contact-panel h2{margin:0 0 5px;font:24px Virgil,ui-sans-serif,system-ui,sans-serif}
+    .contact-panel>p{margin:0 0 18px;color:var(--muted);font-size:13px}
+    .contact-form{display:grid;grid-template-columns:minmax(160px,.7fr) minmax(220px,1.6fr) auto;align-items:end;gap:12px}
+    .contact-field{display:grid;gap:6px;color:var(--ink);font-size:12px;font-weight:650}
+    .contact-field input,.contact-field textarea{width:100%;min-height:43px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--ink);font:inherit;resize:vertical}
+    .contact-field textarea{height:43px;min-height:43px}
+    .contact-send{position:relative;isolation:isolate;overflow:hidden;border:1px solid #18181a;border-radius:7px;color:#18181a;display:inline-flex;justify-content:center;align-items:center;min-width:132px;height:43px;padding:0 18px;text-decoration:none;cursor:pointer;background:#fff;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+    .contact-send span:first-child{position:relative;transition:color 600ms cubic-bezier(.48,0,.12,1);z-index:10}
+    .contact-send span:last-child{color:white;display:block;position:absolute;bottom:0;transition:all 500ms cubic-bezier(.48,0,.12,1);z-index:100;opacity:0;top:50%;left:50%;transform:translateY(225%) translateX(-50%);height:14px;line-height:13px;white-space:nowrap}
+    .contact-send:after{content:"";position:absolute;bottom:-50%;left:0;width:100%;height:100%;background:#18181a;transform-origin:bottom center;transition:transform 600ms cubic-bezier(.48,0,.12,1);transform:skewY(9.3deg) scaleY(0);z-index:50}
+    .contact-send:hover:after,.contact-send:focus-visible:after{transform:skewY(9.3deg) scaleY(2)}
+    .contact-send:hover span:last-child,.contact-send:focus-visible span:last-child{transform:translateX(-50%) translateY(-50%);opacity:1;transition:all 900ms cubic-bezier(.48,0,.12,1)}
+    .contact-send:hover span:first-child,.contact-send:focus-visible span:first-child{color:#fff}
+    .contact-send:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
     .mobile-actions {
       display: none
@@ -583,7 +740,12 @@
         height: 100px
       }
 
-      .portrait-flip { top:-49px;left:17px;width:100px;height:100px }
+      .portrait-flip {
+        top: -49px;
+        left: 17px;
+        width: 100px;
+        height: 100px
+      }
 
       .identity {
         padding: 0
@@ -948,211 +1110,235 @@
         min-height: 110px
       }
     }
-.theme-switch {
-  --toggle-size: 11.2px;
-  /* the size is adjusted using font-size,
+
+    .theme-switch {
+      --toggle-size: 11.2px;
+      /* the size is adjusted using font-size,
      this is not transform scale,
      so you can choose any size */
-  --container-width: 5.625em;
-  --container-height: 2.5em;
-  --container-radius: 6.25em;
-  /* radius 0 - minecraft mode :) */
-  --container-light-bg: #3D7EAE;
-  --container-night-bg: #1D1F2C;
-  --circle-container-diameter: 3.375em;
-  --sun-moon-diameter: 2.125em;
-  --sun-bg: #ECCA2F;
-  --moon-bg: #C4C9D1;
-  --spot-color: #959DB1;
-  --circle-container-offset: calc((var(--circle-container-diameter) - var(--container-height)) / 2 * -1);
-  --stars-color: #fff;
-  --clouds-color: #F3FDFF;
-  --back-clouds-color: #AACADF;
-  --transition: .5s cubic-bezier(0, -0.02, 0.4, 1.25);
-  --circle-transition: .3s cubic-bezier(0, -0.02, 0.35, 1.17);
-}
+      --container-width: 5.625em;
+      --container-height: 2.5em;
+      --container-radius: 6.25em;
+      /* radius 0 - minecraft mode :) */
+      --container-light-bg: #3D7EAE;
+      --container-night-bg: #1D1F2C;
+      --circle-container-diameter: 3.375em;
+      --sun-moon-diameter: 2.125em;
+      --sun-bg: #ECCA2F;
+      --moon-bg: #C4C9D1;
+      --spot-color: #959DB1;
+      --circle-container-offset: calc((var(--circle-container-diameter) - var(--container-height)) / 2 * -1);
+      --stars-color: #fff;
+      --clouds-color: #F3FDFF;
+      --back-clouds-color: #AACADF;
+      --transition: .5s cubic-bezier(0, -0.02, 0.4, 1.25);
+      --circle-transition: .3s cubic-bezier(0, -0.02, 0.35, 1.17);
+    }
 
-.theme-switch, .theme-switch *, .theme-switch *::before, .theme-switch *::after {
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-size: var(--toggle-size);
-}
+    .theme-switch,
+    .theme-switch *,
+    .theme-switch *::before,
+    .theme-switch *::after {
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-size: var(--toggle-size);
+    }
 
-.theme-switch__container {
-  width: var(--container-width);
-  height: var(--container-height);
-  background-color: var(--container-light-bg);
-  border-radius: var(--container-radius);
-  overflow: hidden;
-  cursor: pointer;
-  -webkit-box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.94);
-  box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.94);
-  -webkit-transition: var(--transition);
-  -o-transition: var(--transition);
-  transition: var(--transition);
-  position: relative;
-}
+    .theme-switch__container {
+      width: var(--container-width);
+      height: var(--container-height);
+      background-color: var(--container-light-bg);
+      border-radius: var(--container-radius);
+      overflow: hidden;
+      cursor: pointer;
+      -webkit-box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.94);
+      box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.94);
+      -webkit-transition: var(--transition);
+      -o-transition: var(--transition);
+      transition: var(--transition);
+      position: relative;
+    }
 
-.theme-switch__container::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  -webkit-box-shadow: 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset, 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
-  box-shadow: 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset, 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
-  border-radius: var(--container-radius)
-}
+    .theme-switch__container::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      -webkit-box-shadow: 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset, 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
+      box-shadow: 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset, 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
+      border-radius: var(--container-radius)
+    }
 
- .theme-switch__checkbox {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-.theme-switch__circle-container {
-  width: var(--circle-container-diameter);
-  height: var(--circle-container-diameter);
-  background-color: rgba(255, 255, 255, 0.1);
-  position: absolute;
-  left: var(--circle-container-offset);
-  top: var(--circle-container-offset);
-  border-radius: var(--container-radius);
-  -webkit-box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), 0 0 0 0.625em rgba(255, 255, 255, 0.1), 0 0 0 1.25em rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), 0 0 0 0.625em rgba(255, 255, 255, 0.1), 0 0 0 1.25em rgba(255, 255, 255, 0.1);
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-transition: var(--circle-transition);
-  -o-transition: var(--circle-transition);
-  transition: var(--circle-transition);
-  pointer-events: none;
-}
+    .theme-switch__checkbox {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
 
-.theme-switch__sun-moon-container {
-  pointer-events: auto;
-  position: relative;
-  z-index: 2;
-  width: var(--sun-moon-diameter);
-  height: var(--sun-moon-diameter);
-  margin: auto;
-  border-radius: var(--container-radius);
-  background-color: var(--sun-bg);
-  -webkit-box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
-  box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
-  -webkit-filter: drop-shadow(0.062em 0.125em 0.125em rgba(0, 0, 0, 0.25)) drop-shadow(0em 0.062em 0.125em rgba(0, 0, 0, 0.25));
-  filter: drop-shadow(0.062em 0.125em 0.125em rgba(0, 0, 0, 0.25)) drop-shadow(0em 0.062em 0.125em rgba(0, 0, 0, 0.25));
-  overflow: hidden;
-  -webkit-transition: var(--transition);
-  -o-transition: var(--transition);
-  transition: var(--transition);
-}
+    .theme-switch__circle-container {
+      width: var(--circle-container-diameter);
+      height: var(--circle-container-diameter);
+      background-color: rgba(255, 255, 255, 0.1);
+      position: absolute;
+      left: var(--circle-container-offset);
+      top: var(--circle-container-offset);
+      border-radius: var(--container-radius);
+      -webkit-box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), 0 0 0 0.625em rgba(255, 255, 255, 0.1), 0 0 0 1.25em rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), 0 0 0 0.625em rgba(255, 255, 255, 0.1), 0 0 0 1.25em rgba(255, 255, 255, 0.1);
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-transition: var(--circle-transition);
+      -o-transition: var(--circle-transition);
+      transition: var(--circle-transition);
+      pointer-events: none;
+    }
 
-.theme-switch__moon {
-  -webkit-transform: translateX(100%);
-  -ms-transform: translateX(100%);
-  transform: translateX(100%);
-  width: 100%;
-  height: 100%;
-  background-color: var(--moon-bg);
-  border-radius: inherit;
-  -webkit-box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
-  box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
-  -webkit-transition: var(--transition);
-  -o-transition: var(--transition);
-  transition: var(--transition);
-  position: relative;
-}
+    .theme-switch__sun-moon-container {
+      pointer-events: auto;
+      position: relative;
+      z-index: 2;
+      width: var(--sun-moon-diameter);
+      height: var(--sun-moon-diameter);
+      margin: auto;
+      border-radius: var(--container-radius);
+      background-color: var(--sun-bg);
+      -webkit-box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
+      box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
+      -webkit-filter: drop-shadow(0.062em 0.125em 0.125em rgba(0, 0, 0, 0.25)) drop-shadow(0em 0.062em 0.125em rgba(0, 0, 0, 0.25));
+      filter: drop-shadow(0.062em 0.125em 0.125em rgba(0, 0, 0, 0.25)) drop-shadow(0em 0.062em 0.125em rgba(0, 0, 0, 0.25));
+      overflow: hidden;
+      -webkit-transition: var(--transition);
+      -o-transition: var(--transition);
+      transition: var(--transition);
+    }
 
-.theme-switch__spot {
-  position: absolute;
-  top: 0.75em;
-  left: 0.312em;
-  width: 0.75em;
-  height: 0.75em;
-  border-radius: var(--container-radius);
-  background-color: var(--spot-color);
-  -webkit-box-shadow: 0em 0.0312em 0.062em rgba(0, 0, 0, 0.25) inset;
-  box-shadow: 0em 0.0312em 0.062em rgba(0, 0, 0, 0.25) inset;
-}
+    .theme-switch__moon {
+      -webkit-transform: translateX(100%);
+      -ms-transform: translateX(100%);
+      transform: translateX(100%);
+      width: 100%;
+      height: 100%;
+      background-color: var(--moon-bg);
+      border-radius: inherit;
+      -webkit-box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
+      box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
+      -webkit-transition: var(--transition);
+      -o-transition: var(--transition);
+      transition: var(--transition);
+      position: relative;
+    }
 
-.theme-switch__spot:nth-of-type(2) {
-  width: 0.375em;
-  height: 0.375em;
-  top: 0.937em;
-  left: 1.375em;
-}
+    .theme-switch__spot {
+      position: absolute;
+      top: 0.75em;
+      left: 0.312em;
+      width: 0.75em;
+      height: 0.75em;
+      border-radius: var(--container-radius);
+      background-color: var(--spot-color);
+      -webkit-box-shadow: 0em 0.0312em 0.062em rgba(0, 0, 0, 0.25) inset;
+      box-shadow: 0em 0.0312em 0.062em rgba(0, 0, 0, 0.25) inset;
+    }
 
-.theme-switch__spot:nth-last-of-type(3) {
-  width: 0.25em;
-  height: 0.25em;
-  top: 0.312em;
-  left: 0.812em;
-}
+    .theme-switch__spot:nth-of-type(2) {
+      width: 0.375em;
+      height: 0.375em;
+      top: 0.937em;
+      left: 1.375em;
+    }
 
-.theme-switch__clouds {
-  width: 1.25em;
-  height: 1.25em;
-  background-color: var(--clouds-color);
-  border-radius: var(--container-radius);
-  position: absolute;
-  bottom: -0.625em;
-  left: 0.312em;
-  -webkit-box-shadow: 0.937em 0.312em var(--clouds-color), -0.312em -0.312em var(--back-clouds-color), 1.437em 0.375em var(--clouds-color), 0.5em -0.125em var(--back-clouds-color), 2.187em 0 var(--clouds-color), 1.25em -0.062em var(--back-clouds-color), 2.937em 0.312em var(--clouds-color), 2em -0.312em var(--back-clouds-color), 3.625em -0.062em var(--clouds-color), 2.625em 0em var(--back-clouds-color), 4.5em -0.312em var(--clouds-color), 3.375em -0.437em var(--back-clouds-color), 4.625em -1.75em 0 0.437em var(--clouds-color), 4em -0.625em var(--back-clouds-color), 4.125em -2.125em 0 0.437em var(--back-clouds-color);
-  box-shadow: 0.937em 0.312em var(--clouds-color), -0.312em -0.312em var(--back-clouds-color), 1.437em 0.375em var(--clouds-color), 0.5em -0.125em var(--back-clouds-color), 2.187em 0 var(--clouds-color), 1.25em -0.062em var(--back-clouds-color), 2.937em 0.312em var(--clouds-color), 2em -0.312em var(--back-clouds-color), 3.625em -0.062em var(--clouds-color), 2.625em 0em var(--back-clouds-color), 4.5em -0.312em var(--clouds-color), 3.375em -0.437em var(--back-clouds-color), 4.625em -1.75em 0 0.437em var(--clouds-color), 4em -0.625em var(--back-clouds-color), 4.125em -2.125em 0 0.437em var(--back-clouds-color);
-  -webkit-transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
-  -o-transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
-  transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
-}
+    .theme-switch__spot:nth-last-of-type(3) {
+      width: 0.25em;
+      height: 0.25em;
+      top: 0.312em;
+      left: 0.812em;
+    }
 
-.theme-switch__stars-container {
-  position: absolute;
-  color: var(--stars-color);
-  top: -100%;
-  left: 0.312em;
-  width: 2.75em;
-  height: auto;
-  -webkit-transition: var(--transition);
-  -o-transition: var(--transition);
-  transition: var(--transition);
-}
+    .theme-switch__clouds {
+      width: 1.25em;
+      height: 1.25em;
+      background-color: var(--clouds-color);
+      border-radius: var(--container-radius);
+      position: absolute;
+      bottom: -0.625em;
+      left: 0.312em;
+      -webkit-box-shadow: 0.937em 0.312em var(--clouds-color), -0.312em -0.312em var(--back-clouds-color), 1.437em 0.375em var(--clouds-color), 0.5em -0.125em var(--back-clouds-color), 2.187em 0 var(--clouds-color), 1.25em -0.062em var(--back-clouds-color), 2.937em 0.312em var(--clouds-color), 2em -0.312em var(--back-clouds-color), 3.625em -0.062em var(--clouds-color), 2.625em 0em var(--back-clouds-color), 4.5em -0.312em var(--clouds-color), 3.375em -0.437em var(--back-clouds-color), 4.625em -1.75em 0 0.437em var(--clouds-color), 4em -0.625em var(--back-clouds-color), 4.125em -2.125em 0 0.437em var(--back-clouds-color);
+      box-shadow: 0.937em 0.312em var(--clouds-color), -0.312em -0.312em var(--back-clouds-color), 1.437em 0.375em var(--clouds-color), 0.5em -0.125em var(--back-clouds-color), 2.187em 0 var(--clouds-color), 1.25em -0.062em var(--back-clouds-color), 2.937em 0.312em var(--clouds-color), 2em -0.312em var(--back-clouds-color), 3.625em -0.062em var(--clouds-color), 2.625em 0em var(--back-clouds-color), 4.5em -0.312em var(--clouds-color), 3.375em -0.437em var(--back-clouds-color), 4.625em -1.75em 0 0.437em var(--clouds-color), 4em -0.625em var(--back-clouds-color), 4.125em -2.125em 0 0.437em var(--back-clouds-color);
+      -webkit-transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+      -o-transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+      transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+    }
 
-.theme-switch:focus-within .theme-switch__container{outline:2px solid var(--blue);outline-offset:4px}\n\n .theme-switch{display:inline-block;width:63px;height:28px;flex:0 0 63px;line-height:0}.theme-switch:focus-within .theme-switch__container{outline:2px solid var(--blue);outline-offset:3px}`r`n`r`n/* actions */
+    .theme-switch__stars-container {
+      position: absolute;
+      color: var(--stars-color);
+      top: -100%;
+      left: 0.312em;
+      width: 2.75em;
+      height: auto;
+      -webkit-transition: var(--transition);
+      -o-transition: var(--transition);
+      transition: var(--transition);
+    }
 
-.theme-switch__checkbox:checked + .theme-switch__container {
-  background-color: var(--container-night-bg);
-}
+    .theme-switch:focus-within .theme-switch__container {
+      outline: 2px solid var(--blue);
+      outline-offset: 4px
+    }
 
-.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__circle-container {
-  left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter));
-}
+    \n\n .theme-switch {
+      display: inline-block;
+      width: 63px;
+      height: 28px;
+      flex: 0 0 63px;
+      line-height: 0
+    }
 
-.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__circle-container:hover {
-  left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter) - 0.187em)
-}
+    .theme-switch:focus-within .theme-switch__container {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px
+    }
 
-.theme-switch__circle-container:hover {
-  left: calc(var(--circle-container-offset) + 0.187em);
-}
+    `r`n`r`n
+    /* actions */
 
-.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__moon {
-  -webkit-transform: translate(0);
-  -ms-transform: translate(0);
-  transform: translate(0);
-}
+    .theme-switch__checkbox:checked+.theme-switch__container {
+      background-color: var(--container-night-bg);
+    }
 
-.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__clouds {
-  bottom: -4.062em;
-}
+    .theme-switch__checkbox:checked+.theme-switch__container .theme-switch__circle-container {
+      left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter));
+    }
 
-.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__stars-container {
-  top: 50%;
-  -webkit-transform: translateY(-50%);
-  -ms-transform: translateY(-50%);
-  transform: translateY(-50%);
-}
+    .theme-switch__checkbox:checked+.theme-switch__container .theme-switch__circle-container:hover {
+      left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter) - 0.187em)
+    }
 
+    .theme-switch__circle-container:hover {
+      left: calc(var(--circle-container-offset) + 0.187em);
+    }
+
+    .theme-switch__checkbox:checked+.theme-switch__container .theme-switch__moon {
+      -webkit-transform: translate(0);
+      -ms-transform: translate(0);
+      transform: translate(0);
+    }
+
+    .theme-switch__checkbox:checked+.theme-switch__container .theme-switch__clouds {
+      bottom: -4.062em;
+    }
+
+    .theme-switch__checkbox:checked+.theme-switch__container .theme-switch__stars-container {
+      top: 50%;
+      -webkit-transform: translateY(-50%);
+      -ms-transform: translateY(-50%);
+      transform: translateY(-50%);
+    }
+    @media(max-width:760px){.contact-panel{margin:14px 12px 24px;padding:17px}.contact-form{grid-template-columns:1fr}.contact-field textarea{height:90px}.contact-send{justify-self:start}}
   </style>
 </head>
 
@@ -1171,14 +1357,39 @@
           <path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v1" />
         </svg></button><button class="nav-icon" aria-label="Notifications"><svg viewBox="0 0 24 24">
           <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
-        </svg></button><button class="create">＋ Create</button><label class="theme-switch" aria-label="Toggle dark mode"><input type="checkbox" class="theme-switch__checkbox" id="theme-toggle"><div class="theme-switch__container"><div class="theme-switch__clouds"></div><div class="theme-switch__stars-container"><svg viewBox="0 0 144 55" fill="none" aria-hidden="true"><path d="M8 32l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5zm30-25 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5zm35 18 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5zm35 13 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" fill="currentColor"/></svg></div><div class="theme-switch__circle-container"><div class="theme-switch__sun-moon-container"><div class="theme-switch__moon"><div class="theme-switch__spot"></div><div class="theme-switch__spot"></div><div class="theme-switch__spot"></div></div></div></div></div></label><img class="mini-avatar" src="public/pfp.jpeg"
-        alt="Profile">
+        </svg></button><button class="create">＋ Create</button><label class="theme-switch"
+        aria-label="Toggle dark mode"><input type="checkbox" class="theme-switch__checkbox" id="theme-toggle">
+        <div class="theme-switch__container">
+          <div class="theme-switch__clouds"></div>
+          <div class="theme-switch__stars-container"><svg viewBox="0 0 144 55" fill="none" aria-hidden="true">
+              <path
+                d="M8 32l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5zm30-25 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5zm35 18 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5zm35 13 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z"
+                fill="currentColor" />
+            </svg></div>
+          <div class="theme-switch__circle-container">
+            <div class="theme-switch__sun-moon-container">
+              <div class="theme-switch__moon">
+                <div class="theme-switch__spot"></div>
+                <div class="theme-switch__spot"></div>
+                <div class="theme-switch__spot"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </label><img class="mini-avatar" src="public/pfp.jpeg" alt="Profile">
     </nav>
   </header>
   <main class="shell" id="top">
     <section class="hero" id="profile">
       <div class="banner" role="img" aria-label="Decorative profile banner"></div>
-      <div class="intro"><div class="portrait-flip" id="portrait-flip" role="button" tabindex="0" aria-label="Profile photo. Activate to see designation" aria-pressed="false"><div class="portrait-flip__inner"><div class="portrait-flip__face"><img src="public/pfp.jpeg" alt="Profile photo"></div><div class="portrait-flip__face portrait-flip__back" aria-hidden="true">Software<br>Engineer 1</div></div></div>
+      <div class="intro">
+        <div class="portrait-flip" id="portrait-flip" role="button" tabindex="0"
+          aria-label="Profile photo. Activate to see designation" aria-pressed="false">
+          <div class="portrait-flip__inner">
+            <div class="portrait-flip__face"><img src="public/pfp.jpeg" alt="Profile photo"></div>
+            <div class="portrait-flip__face portrait-flip__back" aria-hidden="true"><span>Software<br>Engineer 1</span></div>
+          </div>
+        </div>
         <div class="identity">
           <h1>Kanishk Negi</h1>
           <div class="location"><svg viewBox="0 0 24 24">
@@ -1186,11 +1397,31 @@
               <circle cx="12" cy="10" r="2.5" />
             </svg>Delhi, India</div>
           <div class="socials" aria-label="Contact and portfolio links">
-            <a class="social" href="https://www.kanishkzzz.dev/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio" title="Portfolio"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></a>
-            <a class="social" href="https://www.linkedin.com/in/kanishk-negi-264018302/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4 9v11M4 4.5v.1M9 20v-6.2a4 4 0 0 1 8 0V20M9 10v10"/></svg></a>
-            <a class="social" href="mailto:kanishk8negi@gmail.com" aria-label="Email Kanishk" title="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
-            <a class="social" href="https://github.com/kanishkzzz" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.5 1.2 15 3a13 13 0 0 0-6 0C6.5 1.2 5.3 1.5 5.3 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7A3.4 3.4 0 0 0 9 18v4"/></svg></a>
-            <a class="social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+            <a class="social" href="https://www.kanishkzzz.dev/" target="_blank" rel="noopener noreferrer"
+              aria-label="Portfolio" title="Portfolio"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+              </svg></a>
+            <a class="social" href="https://www.linkedin.com/in/kanishk-negi-264018302/" target="_blank"
+              rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24">
+                <path d="M4 9v11M4 4.5v.1M9 20v-6.2a4 4 0 0 1 8 0V20M9 10v10" />
+              </svg></a>
+            <a class="social" href="mailto:kanishk8negi@gmail.com" aria-label="Email Kanishk" title="Email"><svg
+                viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg></a>
+            <a class="social" href="https://github.com/kanishkzzz" target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24">
+                <path
+                  d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.5 1.2 15 3a13 13 0 0 0-6 0C6.5 1.2 5.3 1.5 5.3 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7A3.4 3.4 0 0 0 9 18v4" />
+              </svg></a>
+            <a class="social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <path d="M17.5 6.5h.01" />
+              </svg></a>
           </div>
         </div>
         <div class="details">
@@ -1216,11 +1447,30 @@
         <section class="panel">
           <div class="panel-title">Portfolio Links</div>
           <div class="panel-body links-grid" aria-label="Portfolio and social links">
-            <a class="link-dot" href="https://www.kanishkzzz.dev/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></a>
-            <a class="link-dot" href="https://www.linkedin.com/in/kanishk-negi-264018302/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4 9v11M4 4.5v.1M9 20v-6.2a4 4 0 0 1 8 0V20M9 10v10"/></svg></a>
-            <a class="link-dot" href="mailto:kanishk8negi@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
-            <a class="link-dot" href="https://github.com/kanishkzzz" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.5 1.2 15 3a13 13 0 0 0-6 0C6.5 1.2 5.3 1.5 5.3 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7A3.4 3.4 0 0 0 9 18v4"/></svg></a>
-            <a class="link-dot" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+            <a class="link-dot" href="https://www.kanishkzzz.dev/" target="_blank" rel="noopener noreferrer"
+              aria-label="Portfolio"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+              </svg></a>
+            <a class="link-dot" href="https://www.linkedin.com/in/kanishk-negi-264018302/" target="_blank"
+              rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24">
+                <path d="M4 9v11M4 4.5v.1M9 20v-6.2a4 4 0 0 1 8 0V20M9 10v10" />
+              </svg></a>
+            <a class="link-dot" href="mailto:kanishk8negi@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg></a>
+            <a class="link-dot" href="https://github.com/kanishkzzz" target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub"><svg viewBox="0 0 24 24">
+                <path
+                  d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.5 1.2 15 3a13 13 0 0 0-6 0C6.5 1.2 5.3 1.5 5.3 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7A3.4 3.4 0 0 0 9 18v4" />
+              </svg></a>
+            <a class="link-dot" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram"><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <path d="M17.5 6.5h.01" />
+              </svg></a>
           </div>
         </section>
         <section class="panel">
@@ -1309,12 +1559,70 @@
             <section class="portfolio">
               <h2>Portfolio</h2>
               <div class="portfolio-grid">
-                <article class="project portfolio-item"><div class="portfolio-item__preview"><img src="public/payshift.png" alt="Tracky project preview" loading="lazy"></div><div class="portfolio-item__info"><h3 class="portfolio-item__title">Tracky</h3><p class="portfolio-item__note">Fee operations platform</p><div class="portfolio-item__links"><a href="https://payshift-eight.vercel.app/" target="_blank" rel="noopener noreferrer">Live site ↗</a><a href="https://github.com/kanishkzzz/Payshift" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>
-                <article class="project portfolio-item"><div class="portfolio-item__preview"><img src="public/trackerfront.png" alt="Payshift project preview" loading="lazy"></div><div class="portfolio-item__info"><h3 class="portfolio-item__title">Payshift</h3><p class="portfolio-item__note">Project demo</p><div class="portfolio-item__links"><a href="https://trackerfront.netlify.app/" target="_blank" rel="noopener noreferrer">Live site ↗</a><a href="https://github.com/kanishkzzz/TrackerFront" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>
-                <article class="project portfolio-item"><div class="portfolio-item__preview"><img src="public/Portfolio.png" alt="Personal portfolio project preview" loading="lazy"></div><div class="portfolio-item__info"><h3 class="portfolio-item__title">Personal Portfolio</h3><p class="portfolio-item__note">Private repository</p><div class="portfolio-item__links"><a href="https://www.kanishkzzz.dev/" target="_blank" rel="noopener noreferrer">Live site ↗</a><span>Private repo</span></div></div></article>
-                <article class="project portfolio-item"><div class="portfolio-item__preview"><img src="public/highProps.png" alt="High Properties project preview" loading="lazy"></div><div class="portfolio-item__info"><h3 class="portfolio-item__title">High Properties</h3><p class="portfolio-item__note">Client work</p><div class="portfolio-item__links"><a href="https://www.highproperties.in/" target="_blank" rel="noopener noreferrer">Live site ↗</a><span>Client work</span></div></div></article>
-                <article class="project portfolio-item"><div class="portfolio-item__preview"><img src="public/kalt.png" alt="Kalt project preview" loading="lazy"></div><div class="portfolio-item__info"><h3 class="portfolio-item__title">Kalt</h3><p class="portfolio-item__note">Client work</p><div class="portfolio-item__links"><a href="https://kalt-two.vercel.app/" target="_blank" rel="noopener noreferrer">Live site ↗</a><span>Client work</span></div></div></article>
-                <article class="project portfolio-item"><div class="portfolio-item__preview"><img src="public/BugBeGone.png" alt="PR Review Intelligence Agent project preview" loading="lazy"></div><div class="portfolio-item__info"><h3 class="portfolio-item__title">PR Review Intelligence Agent</h3><p class="portfolio-item__note">AI powered code review</p><div class="portfolio-item__links"><a href="https://pr-review-intelligence-agent.vercel.app/" target="_blank" rel="noopener noreferrer">Live site ↗</a><a href="https://github.com/kanishkzzz/PR-Review-Intelligence-Agent" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>
+                <article class="project portfolio-item">
+                  <div class="portfolio-item__preview"><img src="public/payshift.png" alt="Tracky project preview"
+                      loading="lazy"></div>
+                  <div class="portfolio-item__info">
+                    <h3 class="portfolio-item__title">Tracky</h3>
+                    <p class="portfolio-item__note">Fee operations platform</p>
+                    <div class="portfolio-item__links"><a href="https://payshift-eight.vercel.app/" target="_blank"
+                        rel="noopener noreferrer">Live site ↗</a><a href="https://github.com/kanishkzzz/Payshift"
+                        target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+                  </div>
+                </article>
+                <article class="project portfolio-item">
+                  <div class="portfolio-item__preview"><img src="public/trackerfront.png" alt="Payshift project preview"
+                      loading="lazy"></div>
+                  <div class="portfolio-item__info">
+                    <h3 class="portfolio-item__title">Payshift</h3>
+                    <p class="portfolio-item__note">Project demo</p>
+                    <div class="portfolio-item__links"><a href="https://trackerfront.netlify.app/" target="_blank"
+                        rel="noopener noreferrer">Live site ↗</a><a href="https://github.com/kanishkzzz/TrackerFront"
+                        target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+                  </div>
+                </article>
+                <article class="project portfolio-item">
+                  <div class="portfolio-item__preview"><img src="public/Portfolio.png"
+                      alt="Personal portfolio project preview" loading="lazy"></div>
+                  <div class="portfolio-item__info">
+                    <h3 class="portfolio-item__title">Personal Portfolio</h3>
+                    <p class="portfolio-item__note">Private repository</p>
+                    <div class="portfolio-item__links"><a href="https://www.kanishkzzz.dev/" target="_blank"
+                        rel="noopener noreferrer">Live site ↗</a><span>Private repo</span></div>
+                  </div>
+                </article>
+                <article class="project portfolio-item">
+                  <div class="portfolio-item__preview"><img src="public/highProps.png"
+                      alt="High Properties project preview" loading="lazy"></div>
+                  <div class="portfolio-item__info">
+                    <h3 class="portfolio-item__title">High Properties</h3>
+                    <p class="portfolio-item__note">Client work</p>
+                    <div class="portfolio-item__links"><a href="https://www.highproperties.in/" target="_blank"
+                        rel="noopener noreferrer">Live site ↗</a><span>Client work</span></div>
+                  </div>
+                </article>
+                <article class="project portfolio-item">
+                  <div class="portfolio-item__preview"><img src="public/kalt.png" alt="Kalt project preview"
+                      loading="lazy"></div>
+                  <div class="portfolio-item__info">
+                    <h3 class="portfolio-item__title">Kalt</h3>
+                    <p class="portfolio-item__note">Client work</p>
+                    <div class="portfolio-item__links"><a href="https://kalt-two.vercel.app/" target="_blank"
+                        rel="noopener noreferrer">Live site ↗</a><span>Client work</span></div>
+                  </div>
+                </article>
+                <article class="project portfolio-item">
+                  <div class="portfolio-item__preview"><img src="public/BugBeGone.png"
+                      alt="PR Review Intelligence Agent project preview" loading="lazy"></div>
+                  <div class="portfolio-item__info">
+                    <h3 class="portfolio-item__title">PR Review Intelligence Agent</h3>
+                    <p class="portfolio-item__note">AI powered code review</p>
+                    <div class="portfolio-item__links"><a href="https://pr-review-intelligence-agent.vercel.app/"
+                        target="_blank" rel="noopener noreferrer">Live site ↗</a><a
+                        href="https://github.com/kanishkzzz/PR-Review-Intelligence-Agent" target="_blank"
+                        rel="noopener noreferrer">GitHub ↗</a></div>
+                  </div>
+                </article>
               </div>
             </section>
           </section>
@@ -1322,7 +1630,16 @@
       </div>
     </div>
   </main>
-  <script>const root=document.documentElement,toggle=document.getElementById("theme-toggle");let saved;try{saved=localStorage.getItem("profile-theme")}catch{}function setTheme(dark){root.dataset.theme=dark?"dark":"light";toggle.checked=dark;document.querySelector("meta[name=theme-color]").content=dark?"#111a24":"#f6f8fc";try{localStorage.setItem("profile-theme",dark?"dark":"light")}catch{}}setTheme(saved==="dark");toggle.addEventListener("change",()=>setTheme(toggle.checked));const portrait=document.getElementById("portrait-flip");function flipPortrait(){const flipped=portrait.classList.toggle("is-flipped");portrait.setAttribute("aria-pressed",String(flipped));portrait.setAttribute("aria-label",flipped?"Software Engineer 1. Activate to see profile photo":"Profile photo. Activate to see designation")}portrait.addEventListener("click",flipPortrait);portrait.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();flipPortrait()}});</script>
+  <section class="contact-panel" id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Send a message</h2>
+    <p>Have a project in mind? Send me a note.</p>
+    <form class="contact-form" id="contact-form">
+      <label class="contact-field">Your name<input name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Name"></label>
+      <label class="contact-field">Message<textarea name="message" required maxlength="2000" placeholder="Write a short message"></textarea></label>
+      <button class="contact-send" type="submit"><span>Send message</span><span>Thanks!</span></button>
+    </form>
+  </section>
+  <script>const root = document.documentElement, toggle = document.getElementById("theme-toggle"); let saved; try { saved = localStorage.getItem("profile-theme") } catch { } function setTheme(dark) { root.dataset.theme = dark ? "dark" : "light"; toggle.checked = dark; document.querySelector("meta[name=theme-color]").content = dark ? "#1e1e1e" : "#f6f8fc"; try { localStorage.setItem("profile-theme", dark ? "dark" : "light") } catch { } } setTheme(saved === "dark"); toggle.addEventListener("change", () => setTheme(toggle.checked)); const portrait = document.getElementById("portrait-flip"); function flipPortrait() { const flipped = portrait.classList.toggle("is-flipped"); portrait.setAttribute("aria-pressed", String(flipped)); portrait.setAttribute("aria-label", flipped ? "Software Engineer 1. Activate to see profile photo" : "Profile photo. Activate to see designation") } portrait.addEventListener("click", flipPortrait); portrait.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); flipPortrait() } }); document.getElementById("contact-form").addEventListener("submit",event=>{event.preventDefault();const data=new FormData(event.currentTarget);const subject=encodeURIComponent(`Message from ${data.get("name")}`);const body=encodeURIComponent(`Name: ${data.get("name")}\n\n${data.get("message")}`);window.location.href=`mailto:kanishk8negi@gmail.com?subject=${subject}&body=${body}`});</script>
 </body>
 
 </html>
