@@ -677,14 +677,10 @@
     .contact-field{display:grid;gap:6px;color:var(--ink);font-size:12px;font-weight:650}
     .contact-field input,.contact-field textarea{width:100%;min-height:43px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--ink);font:inherit;resize:vertical}
     .contact-field textarea{height:43px;min-height:43px}
-    .contact-send{position:relative;isolation:isolate;overflow:hidden;border:1px solid #18181a;border-radius:7px;color:#18181a;display:inline-flex;justify-content:center;align-items:center;min-width:132px;height:43px;padding:0 18px;text-decoration:none;cursor:pointer;background:#fff;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-    .contact-send span:first-child{position:relative;transition:color 600ms cubic-bezier(.48,0,.12,1);z-index:10}
-    .contact-send span:last-child{color:white;display:block;position:absolute;bottom:0;transition:all 500ms cubic-bezier(.48,0,.12,1);z-index:100;opacity:0;top:50%;left:50%;transform:translateY(225%) translateX(-50%);height:14px;line-height:13px;white-space:nowrap}
-    .contact-send:after{content:"";position:absolute;bottom:-50%;left:0;width:100%;height:100%;background:#18181a;transform-origin:bottom center;transition:transform 600ms cubic-bezier(.48,0,.12,1);transform:skewY(9.3deg) scaleY(0);z-index:50}
-    .contact-send:hover:after,.contact-send:focus-visible:after{transform:skewY(9.3deg) scaleY(2)}
-    .contact-send:hover span:last-child,.contact-send:focus-visible span:last-child{transform:translateX(-50%) translateY(-50%);opacity:1;transition:all 900ms cubic-bezier(.48,0,.12,1)}
-    .contact-send:hover span:first-child,.contact-send:focus-visible span:first-child{color:#fff}
-    .contact-send:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+    .contact-send{min-width:132px;height:43px;padding:0 18px;border:0;border-radius:7px;background:var(--blue);color:#fff;font-family:inherit;font-size:13px;font-weight:650;line-height:1;cursor:pointer;transition:filter .16s ease,transform .16s ease}
+    .contact-send:hover{filter:brightness(.94)}
+    .contact-send:active{transform:translateY(1px)}
+    .contact-send:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
     .mobile-actions {
       display: none
@@ -992,6 +988,8 @@
       height: 125px;
       background: linear-gradient(#e66465, #9198e5)
     }
+
+    .prompt-card__art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 
     .prompt-card__body {
       padding: 10px 12px
@@ -1338,7 +1336,43 @@
       -ms-transform: translateY(-50%);
       transform: translateY(-50%);
     }
-    @media(max-width:760px){.contact-panel{margin:14px 12px 24px;padding:17px}.contact-form{grid-template-columns:1fr}.contact-field textarea{height:90px}.contact-send{justify-self:start}}
+    @media(max-width:760px){
+      .contact-panel{margin:14px 12px 24px;padding:17px}
+      .contact-form{grid-template-columns:minmax(0,1fr)}
+      .contact-field textarea{height:90px}
+      .contact-send{justify-self:start}
+      html,body{width:100%;max-width:100%;overflow-x:hidden}
+      .topbar,.nav{width:100%;max-width:100%;min-width:0}
+      .nav{padding:0 12px;gap:8px;overflow:hidden;justify-content:space-between}
+      .nav-spacer{display:none}
+      .shell{width:100%;min-width:0;overflow:hidden;padding-right:12px;padding-left:12px}
+      .content{display:flex;flex-direction:column;align-items:stretch;width:calc(100vw - 24px);max-width:calc(100vw - 24px);min-width:0}
+      .main-panel{display:flex;flex-direction:column;width:100%;max-width:100%;min-width:0;gap:12px}
+      .profile-sections{display:grid;width:100%;max-width:100%;min-width:0}
+      .profile-section,.about-section,.experience-section,.portfolio-section{width:100%;max-width:100%;min-width:0}
+      .intro{width:100%;max-width:100%;min-width:0;padding-right:16px;padding-left:16px}
+      .details{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:100%;min-width:0}
+      .details section+section{margin-left:0;padding-left:8px}
+      .details section{min-width:0;overflow-wrap:anywhere}
+      .details p{overflow-wrap:anywhere}
+      .hire{right:14px}
+      .nav{gap:10px}
+      .nav-icon[aria-label="Save profile"],.nav-icon[aria-label="Network"]{display:none}
+      .mini-avatar{flex:0 0 32px;width:32px;height:32px}
+      .theme-switch{flex:0 0 48px;width:48px;height:22px;--toggle-size:8.5px}
+      .nav-icon{flex:0 0 24px;width:24px}
+      .tabs{justify-content:space-between;gap:6px;padding:0 10px}
+      .tab{font-size:11px}
+      .prompt-cards{width:100%;min-width:0}
+      .jobs,.job,.job>div{min-width:0}
+      .job p{overflow-wrap:anywhere}
+      .portfolio-grid{display:grid;width:100%;max-width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+      .portfolio-item{width:100%;max-width:100%;min-width:0}
+      .portfolio-item__preview{width:100%;max-width:100%}
+      .portfolio-section .portfolio-grid{width:calc(100vw - 52px);max-width:calc(100vw - 52px)}
+      .portfolio-item__title{overflow-wrap:anywhere}
+    }
+    @media(max-width:420px){.details{grid-template-columns:minmax(0,1fr)}.details section+section{border-left:0;border-top:1px solid var(--line);margin:10px 0 0;padding:10px 0 0}}
   </style>
 </head>
 
@@ -1427,11 +1461,11 @@
         <div class="details">
           <section>
             <h2>Work</h2>
-            <p>AveFold<br>Full-time</p>
+            <p>Blogy<br>Software Engineer Intern</p>
           </section>
           <section>
             <h2>Education</h2>
-            <p>Delhi Technological University<br>B.Tech EP and CS minor</p>
+            <p>Delhi Technological University<br>B.Tech, Engineering Physics · CS minor</p>
           </section>
         </div><button class="hire">Let's Talk</button>
       </div>
@@ -1440,9 +1474,7 @@
       <aside class="sidebar">
         <section class="panel">
           <div class="panel-title">Skills</div>
-          <div class="panel-body chips"><span class="chip">Full Stack Development</span><span
-              class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">Breaking Complex
-              application problems</span></div>
+          <div class="panel-body chips"><span class="chip">FastAPI</span><span class="chip">React · Next.js</span><span class="chip">Node.js · TypeScript</span><span class="chip">PostgreSQL</span><span class="chip">REST APIs</span></div>
         </section>
         <section class="panel">
           <div class="panel-title">Portfolio Links</div>
@@ -1482,11 +1514,6 @@
             <li>✦ &nbsp;Identity Verified <b class="check">✓</b></li>
           </ul>
         </section>
-        <section class="panel">
-          <div class="panel-title">Proficiency</div>
-          <div class="panel-body chips"><span class="chip">Skill One 45%</span><span class="chip">Skill Two
-              45%</span><span class="chip">Skill Three 45%</span></div>
-        </section>
       </aside>
       <div class="main-panel">
 
@@ -1498,27 +1525,24 @@
               <h2>About Me</h2>
               <div class="prompt-cards">
                 <article class="prompt-card">
-                  <div class="prompt-card__art"></div>
+                  <div class="prompt-card__art"><img src="public/About1.png" alt="About me card image one" loading="lazy"></div>
                   <div class="prompt-card__body">
                     <h3 class="prompt-card__title">Software should empower</h3>
-                    <p class="prompt-card__meta">Empowering users to create and innovate</p>
-                    <div class="prompt-card__tag"></div>
+                    <p class="prompt-card__meta">Build tools that make everyday work easier.</p>
                   </div>
                 </article>
                 <article class="prompt-card">
-                  <div class="prompt-card__art"></div>
+                  <div class="prompt-card__art"><img src="public/About2.png" alt="About me card image two" loading="lazy"></div>
                   <div class="prompt-card__body">
-                    <h3 class="prompt-card__title">Creative Workshop</h3>
-                    <p class="prompt-card__meta">4 Sessions - 2 hours</p>
-                    <div class="prompt-card__tag">✈ &nbsp;Team Activity</div>
+                    <h3 class="prompt-card__title">Make real workflows better</h3>
+                    <p class="prompt-card__meta">Fixed 90% of critical bugs; helped cut onboarding drop-off by 25%.</p>
                   </div>
                 </article>
                 <article class="prompt-card">
-                  <div class="prompt-card__art"></div>
+                  <div class="prompt-card__art"><img src="public/About3.png" alt="About me card image three" loading="lazy"></div>
                   <div class="prompt-card__body">
-                    <h3 class="prompt-card__title">Project Planning</h3>
-                    <p class="prompt-card__meta">3 Topics - 25 min</p>
-                    <div class="prompt-card__tag">✈ &nbsp;Productivity</div>
+                    <h3 class="prompt-card__title">Reliability is a feature</h3>
+                    <p class="prompt-card__meta">Expanded a 1,566-test suite; caught 39 defects before release.</p>
                   </div>
                 </article>
               </div>
@@ -1529,27 +1553,21 @@
               <h2>Experience</h2>
               <div class="jobs">
                 <article class="job">
-                  <div class="job-mark">G</div>
+                  <div class="job-mark">B</div>
                   <div>
-                    <h3>Creative Professional</h3>
-                    <p>Company Name</p>
-                    <p>2022 – Present</p>
+                    <h3>Software Development Engineer Intern</h3>
+                    <p>Blogy · B2B SaaS</p>
+                    <p>Jul 2026 – Present</p>
+                    <p>Built 16 API routes; improved tenant isolation and reliable event delivery.</p>
                   </div>
                 </article>
                 <article class="job">
-                  <div class="job-mark">✦</div>
+                  <div class="job-mark">BF</div>
                   <div>
-                    <h3>Project Specialist</h3>
-                    <p>Studio Name</p>
-                    <p>2020 – 2022</p>
-                  </div>
-                </article>
-                <article class="job">
-                  <div class="job-mark">A</div>
-                  <div>
-                    <h3>Junior Designer</h3>
-                    <p>Agency Name</p>
-                    <p>2018 – 2020</p>
+                    <h3>Software Development Engineer Intern</h3>
+                    <p>BharatFare · Travel tech</p>
+                    <p>Dec 2025 – Mar 2026</p>
+                    <p>Improved flight search and booking flows; helped reduce onboarding drop-off by 25%.</p>
                   </div>
                 </article>
               </div>
@@ -1633,13 +1651,15 @@
   <section class="contact-panel" id="contact" aria-labelledby="contact-heading">
     <h2 id="contact-heading">Send a message</h2>
     <p>Have a project in mind? Send me a note.</p>
-    <form class="contact-form" id="contact-form">
+    <form class="contact-form" id="contact-form" action="https://formspree.io/f/mnpvgjna" method="POST">
+      <input type="hidden" name="_subject" value="New message from your portfolio">
       <label class="contact-field">Your name<input name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Name"></label>
       <label class="contact-field">Message<textarea name="message" required maxlength="2000" placeholder="Write a short message"></textarea></label>
-      <button class="contact-send" type="submit"><span>Send message</span><span>Thanks!</span></button>
+      <button class="contact-send" type="submit">Send message</button>
     </form>
   </section>
-  <script>const root = document.documentElement, toggle = document.getElementById("theme-toggle"); let saved; try { saved = localStorage.getItem("profile-theme") } catch { } function setTheme(dark) { root.dataset.theme = dark ? "dark" : "light"; toggle.checked = dark; document.querySelector("meta[name=theme-color]").content = dark ? "#1e1e1e" : "#f6f8fc"; try { localStorage.setItem("profile-theme", dark ? "dark" : "light") } catch { } } setTheme(saved === "dark"); toggle.addEventListener("change", () => setTheme(toggle.checked)); const portrait = document.getElementById("portrait-flip"); function flipPortrait() { const flipped = portrait.classList.toggle("is-flipped"); portrait.setAttribute("aria-pressed", String(flipped)); portrait.setAttribute("aria-label", flipped ? "Software Engineer 1. Activate to see profile photo" : "Profile photo. Activate to see designation") } portrait.addEventListener("click", flipPortrait); portrait.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); flipPortrait() } }); document.getElementById("contact-form").addEventListener("submit",event=>{event.preventDefault();const data=new FormData(event.currentTarget);const subject=encodeURIComponent(`Message from ${data.get("name")}`);const body=encodeURIComponent(`Name: ${data.get("name")}\n\n${data.get("message")}`);window.location.href=`mailto:kanishk8negi@gmail.com?subject=${subject}&body=${body}`});</script>
+  <script>const root = document.documentElement, toggle = document.getElementById("theme-toggle"); let saved; try { saved = localStorage.getItem("profile-theme") } catch { } function setTheme(dark) { root.dataset.theme = dark ? "dark" : "light"; toggle.checked = dark; document.querySelector("meta[name=theme-color]").content = dark ? "#1e1e1e" : "#f6f8fc"; try { localStorage.setItem("profile-theme", dark ? "dark" : "light") } catch { } } setTheme(saved === "dark"); toggle.addEventListener("change", () => setTheme(toggle.checked)); const portrait = document.getElementById("portrait-flip"); function flipPortrait() { const flipped = portrait.classList.toggle("is-flipped"); portrait.setAttribute("aria-pressed", String(flipped)); portrait.setAttribute("aria-label", flipped ? "Software Engineer 1. Activate to see profile photo" : "Profile photo. Activate to see designation") } portrait.addEventListener("click", flipPortrait); portrait.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); flipPortrait() } }); </script>
 </body>
 
 </html>
+
