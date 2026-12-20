@@ -1,135 +1,1095 @@
 ﻿<!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f5f7">
-  <title>Personal Profile</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>Your Name — Profile</title>
   <style>
     :root {
       color-scheme: light;
-      --page: #f4f5f7;
-      --card: #ffffff;
-      --text: #19212d;
-      --muted: #687386;
-      --accent: #6558d3;
-      --chip: #f0efff;
-      --border: #e6e8ee;
-      --shadow: 0 24px 70px rgb(31 39 56 / 10%);
+      --page: #f6f8fc;
+      --card: #fff;
+      --ink: #183c5a;
+      --muted: #668097;
+      --line: #e3ebf1;
+      --blue: #19b6df;
+      --pale: #eef9fc;
+      --shadow: 0 8px 30px #12304b0a
     }
-    :root[data-theme="dark"] {
+
+    :root[data-theme=dark] {
       color-scheme: dark;
-      --page: #11141b;
-      --card: #1b202b;
-      --text: #f2f4fa;
-      --muted: #a2aabd;
-      --accent: #aaa0ff;
-      --chip: #2a2941;
-      --border: #303746;
-      --shadow: 0 24px 70px rgb(0 0 0 / 28%);
+      --page: #111a24;
+      --card: #1a2734;
+      --ink: #e7f2fa;
+      --muted: #9ab0c0;
+      --line: #304151;
+      --blue: #52c9e8;
+      --pale: #203442;
+      --shadow: 0 10px 30px #0003
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box
+    }
+
     body {
-      min-height: 100vh;
       margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 14px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      transition: background .2s, color .2s
+    }
+
+    button {
+      font: inherit;
+      color: inherit
+    }
+
+    .topbar {
+      height: 62px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .nav {
+      max-width: 1120px;
+      height: 100%;
+      margin: auto;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 28px
+    }
+
+    .brand {
+      width: 34px;
+      height: 34px;
       display: grid;
       place-items: center;
-      padding: 24px;
-      background: var(--page);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      transition: background-color .2s ease, color .2s ease;
+      background: #101318;
+      color: #fff;
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 17px
     }
-    .profile-card {
-      width: min(100%, 440px);
-      padding: clamp(26px, 7vw, 42px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      background: var(--card);
-      box-shadow: var(--shadow);
-      text-align: center;
+
+    .links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink)
     }
-    .toolbar { display: flex; justify-content: flex-end; margin: -8px -8px 22px; }
+
+    .links a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    .nav-spacer {
+      flex: 1
+    }
+
+    .nav-icon,
     .theme-toggle {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: var(--ink)
+    }
+
+    .nav-icon {
+      width: 28px;
+      height: 34px
+    }
+
+    .nav-icon svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8
+    }
+
+    .create {
+      border: 0;
+      border-radius: 7px;
+      padding: 8px 14px;
+      color: #fff;
+      background: var(--blue);
+      font-size: 12px
+    }
+
+    .mini-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      object-fit: cover
+    }
+
+    .theme-toggle {
+      font-size: 18px;
+      width: 34px;
+      height: 38px
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 22px auto 60px;
+      padding: 0 18px
+    }
+
+    .hero {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden
+    }
+
+    .banner {
+      height: 162px;
+      background: #5311a3 url('public/banner.jpg') center 47%/cover no-repeat
+    }
+
+    .intro {
+      position: relative;
+      padding: 20px 26px 24px 150px;
+      min-height: 164px;
+      display: flex;
+      align-items: flex-start;
+      gap: 25px
+    }
+
+    .portrait {
+      position: absolute;
+      left: 24px;
+      top: -48px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--card);
+      background: var(--card)
+    }
+
+    .identity {
+      flex: 1;
+      min-width: 180px;
+      padding-top: 1px
+    }
+
+    .identity h1 {
+      font-size: 22px;
+      line-height: 1.2;
+      margin: 0 0 3px;
+      letter-spacing: -.03em
+    }
+
+    .role {
+      margin: 0;
+      color: var(--muted)
+    }
+
+    .location {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      min-height: 42px;
-      padding: 9px 13px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--card);
-      color: var(--text);
-      font: inherit;
-      font-size: .875rem;
-      cursor: pointer;
+      gap: 7px;
+      background: var(--pale);
+      border-radius: 5px;
+      padding: 7px 10px;
+      margin-top: 12px;
+      font-size: 12px
     }
-    .theme-toggle:hover { border-color: var(--accent); }
-    .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .avatar {
-      width: 104px;
-      height: 104px;
+
+    .location svg {
+      width: 15px;
+      stroke: currentColor;
+      fill: none
+    }
+
+    .socials {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .social {
+      width: 34px;
+      height: 34px;
       display: grid;
       place-items: center;
-      margin: 0 auto 22px;
+      border: 1px solid var(--line);
       border-radius: 50%;
-      background: linear-gradient(135deg, #d9d5ff, #eeeaff);
-      color: #5145bb;
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: .04em;
+      color: #4285d4;
+      font-weight: 800;
+      font-size: 14px
     }
-    h1 { margin: 0; font-size: clamp(1.65rem, 6vw, 2rem); letter-spacing: -.04em; }
-    .role { margin: 9px 0 0; color: var(--muted); font-size: 1rem; }
-    .divider { height: 1px; margin: 28px 0 22px; background: var(--border); }
-    h2 { margin: 0 0 14px; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-    .skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .skill { padding: 9px 14px; border-radius: 999px; background: var(--chip); color: var(--accent); font-size: .9rem; font-weight: 600; }
-    @media (max-width: 380px) { body { padding: 16px; } .profile-card { border-radius: 20px; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-width: 310px;
+      margin: 0 0 0 auto;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      align-self: flex-start
+    }
+
+    .details section+section {
+      border-left: 1px solid var(--line);
+      padding-left: 15px;
+      margin-left: 15px
+    }
+
+    .details h2 {
+      font-size: 14px;
+      margin: 0 0 3px;
+      color: #e36b70
+    }
+
+    .details section+section h2 {
+      color: #13a9d1
+    }
+
+    .details p {
+      font-size: 11px;
+      line-height: 1.5;
+      margin: 0;
+      color: var(--muted)
+    }
+
+    .hire {
+      background: #e96870;
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      padding: 10px 17px;
+      font-size: 12px;
+      font-weight: 650;
+      align-self: flex-start;
+      cursor: pointer
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 18px
+    }
+
+    .sidebar,
+    .main-panel {
+      display: grid;
+      align-content: start;
+      gap: 14px
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid #edf0f4;
+      border-color: var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .panel-body {
+      padding: 12px 14px
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px
+    }
+
+    .chip {
+      border: 1px solid #c7dce9;
+      border-radius: 4px;
+      padding: 4px 7px;
+      font-size: 11px;
+      color: var(--ink);
+      background: var(--card)
+    }
+
+    .links-grid {
+      display: flex;
+      gap: 10px
+    }
+
+    .link-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      background: #d84183
+    }
+
+    .link-dot:nth-child(2) {
+      background: #55a8df
+    }
+
+    .link-dot:nth-child(3) {
+      background: #5149df
+    }
+
+    .link-dot:nth-child(4) {
+      background: #1477a9
+    }
+
+    .verify-list {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .verify-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .verify-list li:last-child {
+      border: 0
+    }
+
+    .check {
+      margin-left: auto;
+      color: #28a864;
+      font-weight: 800
+    }
+
+    .tabs {
+      display: flex;
+      gap: 28px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--line);
+      overflow: auto
+    }
+
+    .tab {
+      white-space: nowrap;
+      padding: 13px 0 11px;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--muted)
+    }
+
+    .tab.active {
+      color: #19acd0;
+      border-bottom: 2px solid #19acd0
+    }
+
+    .bio {
+      padding: 15px 16px
+    }
+
+    .bio h2,
+    .experience h2,
+    .portfolio h2 {
+      font-size: 12px;
+      margin: 0 0 10px
+    }
+
+    .bio p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0 0 10px
+    }
+
+    .bio ul {
+      padding-left: 16px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .bio li {
+      padding: 2px 0
+    }
+
+    .experience,
+    .portfolio {
+      padding: 0 16px 15px
+    }
+
+    .jobs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 10px;
+      align-items: center
+    }
+
+    .job-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #f3f7fc;
+      color: #4285f4;
+      font-weight: 800;
+      font-size: 19px
+    }
+
+    .job h3 {
+      font-size: 11px;
+      margin: 0
+    }
+
+    .job p {
+      font-size: 10px;
+      color: var(--muted);
+      margin: 2px 0
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px
+    }
+
+    .project {
+      min-height: 116px;
+      border-radius: 5px;
+      background: linear-gradient(145deg, #d4f1fa, #9fdcf0);
+      display: grid;
+      place-items: center;
+      font-size: 30px
+    }
+
+    .project:nth-child(2) {
+      background: #fff7ec;
+      color: #d96b62;
+      font-size: 23px;
+      font-weight: 800
+    }
+
+    .project:nth-child(3) {
+      background: #eef5fd
+    }
+
+    .project:nth-child(4) {
+      background: #dff8ef
+    }
+
+    .project:nth-child(5) {
+      background: #ffd432
+    }
+
+    .project:nth-child(6) {
+      background: #fff0d4
+    }
+
+    .mobile-actions {
+      display: none
+    }
+
+    @media(max-width:760px) {
+      .topbar {
+        height: 58px
+      }
+
+      .nav {
+        padding: 0 16px;
+        gap: 18px
+      }
+
+      .links,
+      .create {
+        display: none
+      }
+
+      .nav-icon {
+        width: 26px
+      }
+
+      .nav-spacer {
+        flex: 1
+      }
+
+      .shell {
+        margin: 12px auto 30px;
+        padding: 0 12px
+      }
+
+      .hero {
+        border-radius: 15px
+      }
+
+      .banner {
+        height: 142px;
+        background-position: center
+      }
+
+      .intro {
+        padding: 70px 16px 20px;
+        display: block;
+        min-height: 0
+      }
+
+      .portrait {
+        top: -49px;
+        left: 17px;
+        width: 100px;
+        height: 100px
+      }
+
+      .identity {
+        padding: 0
+      }
+
+      .identity h1 {
+        font-size: 22px
+      }
+
+      .role {
+        font-size: 14px
+      }
+
+      .location {
+        font-size: 13px;
+        padding: 8px 10px
+      }
+
+      .socials {
+        margin-top: 14px;
+        gap: 9px
+      }
+
+      .social {
+        width: 41px;
+        height: 41px;
+        font-size: 16px
+      }
+
+      .details {
+        min-width: 0;
+        width: 100%;
+        margin: 18px 0 0;
+        padding: 13px 12px
+      }
+
+      .details section+section {
+        padding-left: 12px;
+        margin-left: 12px
+      }
+
+      .details h2 {
+        font-size: 14px
+      }
+
+      .details p {
+        font-size: 11px
+      }
+
+      .hire {
+        position: absolute;
+        right: 16px;
+        top: 14px;
+        padding: 10px 15px
+      }
+
+      .content {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 12px
+      }
+
+      .sidebar {
+        display: contents
+      }
+
+      .panel {
+        border-radius: 14px
+      }
+
+      .sidebar .panel:first-child {
+        order: 0
+      }
+
+      .main-panel {
+        display: contents
+      }
+
+      .main-panel>.panel {
+        order: 4
+      }
+
+      .main-panel>.panel:first-child {
+        order: 3
+      }
+
+      .sidebar .panel:nth-child(2) {
+        order: 1
+      }
+
+      .sidebar .panel:nth-child(3) {
+        order: 2
+      }
+
+      .sidebar .panel:nth-child(4) {
+        order: 5
+      }
+
+      .panel-title {
+        font-size: 14px;
+        padding: 12px 14px
+      }
+
+      .panel-body {
+        padding: 13px 14px
+      }
+
+      .chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 3px
+      }
+
+      .chip {
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 6px 9px
+      }
+
+      .links-grid {
+        gap: 14px
+      }
+
+      .link-dot {
+        width: 44px;
+        height: 44px;
+        font-size: 18px
+      }
+
+      .verify-list {
+        display: flex;
+        overflow-x: auto
+      }
+
+      .verify-list li {
+        flex: 0 0 auto;
+        min-width: 174px;
+        border: 0;
+        border-right: 1px solid var(--line);
+        padding: 12px;
+        font-size: 12px
+      }
+
+      .verify-list li:last-child {
+        border: 0
+      }
+
+      .tabs {
+        gap: 24px;
+        padding: 0 14px
+      }
+
+      .tab {
+        font-size: 12px
+      }
+
+      .bio {
+        padding: 15px 14px
+      }
+
+      .bio p,
+      .bio ul {
+        font-size: 12px
+      }
+
+      .jobs {
+        grid-template-columns: 1fr;
+        gap: 13px
+      }
+
+      .job h3 {
+        font-size: 12px
+      }
+
+      .job p {
+        font-size: 11px
+      }
+
+      .portfolio {
+        padding: 0 14px 14px
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px
+      }
+
+      .project {
+        min-height: 130px
+      }
+
+      .portfolio-grid .project:nth-child(n+5) {
+        display: none
+      }
+    }
+
+    /* From Uiverse.io by JohnnyCSilva - https://uiverse.io/JohnnyCSilva/jolly-elephant-67
+       MIT License, Copyright (c) JohnnyCSilva (João Silva) */
+    .profile-sections {
+      display: grid;
+      gap: 14px
+    }
+
+    .profile-section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden
+    }
+
+    .tabs {
+      justify-content: space-around;
+      gap: 12px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card)
+    }
+
+    .prompt-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px
+    }
+
+    .prompt-card {
+      min-width: 0;
+      height: 250px;
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: 8px 8px 18px #183c5a12, -8px -8px 18px #ffffff70;
+      transition: box-shadow .2s ease-in-out
+    }
+
+    :root[data-theme=dark] .prompt-card {
+      box-shadow: 5px 6px 12px #0003
+    }
+
+    .prompt-card:hover {
+      box-shadow: 0 10px 20px #0002
+    }
+
+    .prompt-card__art {
+      height: 125px;
+      background: linear-gradient(#e66465, #9198e5)
+    }
+
+    .prompt-card__body {
+      padding: 10px 12px
+    }
+
+    .prompt-card__title {
+      margin: 0;
+      color: var(--ink);
+      font: 600 11px/1.35 "Lucida Sans", sans-serif;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .prompt-card__meta {
+      margin: 2px 0 0;
+      color: #999;
+      font: 9px/1.4 "Lucida Sans", sans-serif
+    }
+
+    .prompt-card__tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: #e3fff9;
+      color: #7184dc;
+      font: 9px "Lucida Sans", sans-serif
+    }
+
+    .about-section .bio {
+      padding: 14px
+    }
+
+    .experience-section {
+      min-height: 150px
+    }
+
+    .portfolio-section {
+      padding: 12px
+    }
+
+    .portfolio-section .portfolio {
+      padding: 0
+    }
+
+    .portfolio-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 0 2px 2px
+    }
+
+    .project {
+      height: 150px;
+      min-height: 0;
+      border-radius: 18px;
+      background: transparent;
+      border: 2px solid var(--line)
+    }
+
+    .project:nth-child(2),
+    .project:nth-child(3),
+    .project:nth-child(4),
+    .project:nth-child(5),
+    .project:nth-child(6) {
+      background: transparent;
+      color: inherit;
+      font-size: 30px;
+      font-weight: 400
+    }
+
+    @media(max-width:760px) {
+      .prompt-cards {
+        grid-template-columns: repeat(3, minmax(150px, 1fr));
+        overflow-x: auto;
+        padding: 4px 4px 10px
+      }
+
+      .profile-section {
+        border-radius: 16px
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .project {
+        height: 145px
+      }
+    }
+
+
+    @media(max-width:360px) {
+      .nav {
+        gap: 11px
+      }
+
+      .nav-icon:nth-of-type(3) {
+        display: none
+      }
+
+      .details {
+        grid-template-columns: 1fr
+      }
+
+      .details section+section {
+        border: 0;
+        border-top: 1px solid var(--line);
+        padding: 9px 0 0;
+        margin: 9px 0 0
+      }
+
+      .project {
+        min-height: 110px
+      }
+    }
   </style>
 </head>
+
 <body>
-  <main class="profile-card" aria-labelledby="profile-name">
-    <div class="toolbar">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
-        <span id="theme-icon" aria-hidden="true">🌙</span><span id="theme-label">Dark mode</span>
-      </button>
-    </div>
-    <div class="avatar" aria-hidden="true">YN</div>
-    <h1 id="profile-name">Your Name</h1>
-    <p class="role">Your Professional Role</p>
-    <div class="divider" aria-hidden="true"></div>
-    <h2>Technical skills</h2>
-    <div class="skills" aria-label="Technical skills">
-      <span class="skill">Skill One</span>
-      <span class="skill">Skill Two</span>
-      <span class="skill">Skill Three</span>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation"><a class="brand" href="#top" aria-label="Home">J</a>
+      <div class="links"><a href="#profile">Jobs</a><a href="#profile">Companies</a><a href="#profile">For
+          Companies</a><a href="#portfolio">Blogs</a><a href="#profile">Referral</a></div>
+      <div class="nav-spacer"></div><button class="nav-icon" aria-label="Search"><svg viewBox="0 0 24 24">
+          <circle cx="10.8" cy="10.8" r="6.5" />
+          <path d="m16 16 4 4" />
+        </svg></button><button class="nav-icon" aria-label="Save profile"><svg viewBox="0 0 24 24">
+          <path d="M6 4.5h12v16l-6-4-6 4z" />
+        </svg></button><button class="nav-icon" aria-label="Network"><svg viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3" />
+          <path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v1" />
+        </svg></button><button class="nav-icon" aria-label="Notifications"><svg viewBox="0 0 24 24">
+          <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+        </svg></button><button class="create">＋ Create</button><button class="theme-toggle" id="theme-toggle"
+        aria-label="Switch to dark mode" aria-pressed="false">◐</button><img class="mini-avatar" src="public/pfp.jpeg"
+        alt="Profile">
+    </nav>
+  </header>
+  <main class="shell" id="top">
+    <section class="hero" id="profile">
+      <div class="banner" role="img" aria-label="Decorative profile banner"></div>
+      <div class="intro"><img class="portrait" src="public/pfp.jpeg" alt="Portrait of Your Name">
+        <div class="identity">
+          <h1>Kanishk Negi</h1>
+          <div class="location"><svg viewBox="0 0 24 24">
+              <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>Delhi, India</div>
+          <div class="socials" aria-label="Social profiles"><span class="social" title="Slack">✣</span><span
+              class="social" title="Email">M</span><span class="social" title="Calendar">31</span><span class="social"
+              title="Video">▶</span></div>
+        </div>
+        <div class="details">
+          <section>
+            <h2>Work</h2>
+            <p>AveFold<br>Full-time</p>
+          </section>
+          <section>
+            <h2>Education</h2>
+            <p>Delhi Technological University<br>B.Tech EP and CS minor</p>
+          </section>
+        </div><button class="hire">Hire Me</button>
+      </div>
+    </section>
+    <div class="content">
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="panel-title">Skills</div>
+          <div class="panel-body chips"><span class="chip">Full Stack Development</span><span
+              class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">Breaking Complex
+              application problems</span></div>
+        </section>
+        <section class="panel">
+          <div class="panel-title">Portfolio Links</div>
+          <div class="panel-body links-grid"><span class="link-dot">◉</span><span class="link-dot">Bē</span><span
+              class="link-dot">up</span><span class="link-dot">in</span></div>
+        </section>
+        <section class="panel">
+          <div class="panel-title">Verifications</div>
+          <ul class="verify-list">
+            <li>● &nbsp;Facebook Connected <b class="check">✓</b></li>
+            <li>in &nbsp;LinkedIn Connected <b class="check">✓</b></li>
+            <li>◉ &nbsp;Email Verified <b class="check">✓</b></li>
+            <li>✦ &nbsp;Identity Verified <b class="check">✓</b></li>
+          </ul>
+        </section>
+        <section class="panel">
+          <div class="panel-title">Proficiency</div>
+          <div class="panel-body chips"><span class="chip">Skill One 45%</span><span class="chip">Skill Two
+              45%</span><span class="chip">Skill Three 45%</span></div>
+        </section>
+      </aside>
+      <div class="main-panel">
+
+        <div class="tabs"><span class="tab active">Background</span><span class="tab">Recommendations</span><span
+            class="tab">Following</span></div>
+        <div class="profile-sections">
+          <section class="profile-section about-section">
+            <div class="bio">
+              <h2>About Me</h2>
+              <div class="prompt-cards">
+                <article class="prompt-card">
+                  <div class="prompt-card__art"></div>
+                  <div class="prompt-card__body">
+                    <h3 class="prompt-card__title">Software should empower</h3>
+                    <p class="prompt-card__meta">Empowering users to create and innovate</p>
+                    <div class="prompt-card__tag"></div>
+                  </div>
+                </article>
+                <article class="prompt-card">
+                  <div class="prompt-card__art"></div>
+                  <div class="prompt-card__body">
+                    <h3 class="prompt-card__title">Creative Workshop</h3>
+                    <p class="prompt-card__meta">4 Sessions - 2 hours</p>
+                    <div class="prompt-card__tag">✈ &nbsp;Team Activity</div>
+                  </div>
+                </article>
+                <article class="prompt-card">
+                  <div class="prompt-card__art"></div>
+                  <div class="prompt-card__body">
+                    <h3 class="prompt-card__title">Project Planning</h3>
+                    <p class="prompt-card__meta">3 Topics - 25 min</p>
+                    <div class="prompt-card__tag">✈ &nbsp;Productivity</div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+          <section class="profile-section experience-section">
+            <section class="experience">
+              <h2>Experience</h2>
+              <div class="jobs">
+                <article class="job">
+                  <div class="job-mark">G</div>
+                  <div>
+                    <h3>Creative Professional</h3>
+                    <p>Company Name</p>
+                    <p>2022 – Present</p>
+                  </div>
+                </article>
+                <article class="job">
+                  <div class="job-mark">✦</div>
+                  <div>
+                    <h3>Project Specialist</h3>
+                    <p>Studio Name</p>
+                    <p>2020 – 2022</p>
+                  </div>
+                </article>
+                <article class="job">
+                  <div class="job-mark">A</div>
+                  <div>
+                    <h3>Junior Designer</h3>
+                    <p>Agency Name</p>
+                    <p>2018 – 2020</p>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </section>
+          <section class="profile-section portfolio-section" id="portfolio">
+            <section class="portfolio">
+              <h2>Portfolio</h2>
+              <div class="portfolio-grid">
+                <div class="project">⌂</div>
+                <div class="project">Studio</div>
+                <div class="project">✿</div>
+                <div class="project">✦</div>
+                <div class="project">◉</div>
+                <div class="project">▱</div>
+              </div>
+            </section>
+          </section>
+        </div>
+      </div>
     </div>
   </main>
-  <script>
-    const root = document.documentElement;
-    const toggle = document.getElementById('theme-toggle');
-    const label = document.getElementById('theme-label');
-    const icon = document.getElementById('theme-icon');
-
-    function setTheme(theme) {
-      const isDark = theme === 'dark';
-      root.dataset.theme = isDark ? 'dark' : 'light';
-      toggle.setAttribute('aria-pressed', String(isDark));
-      toggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
-      label.textContent = `${isDark ? 'Light' : 'Dark'} mode`;
-      icon.textContent = isDark ? '☀️' : '🌙';
-      document.querySelector('meta[name="theme-color"]').content = isDark ? '#11141b' : '#f4f5f7';
-      try { localStorage.setItem('profile-theme', theme); } catch (_) { /* Storage may be unavailable. */ }
-    }
-
-    let savedTheme;
-    try { savedTheme = localStorage.getItem('profile-theme'); } catch (_) { /* Use the default theme. */ }
-    setTheme(savedTheme === 'dark' ? 'dark' : 'light');
-    toggle.addEventListener('click', () => {
-      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
-    });
-  </script>
+  <script>const root = document.documentElement, toggle = document.getElementById('theme-toggle'); let saved; try { saved = localStorage.getItem('profile-theme') } catch { } function setTheme(dark) { root.dataset.theme = dark ? 'dark' : 'light'; toggle.setAttribute('aria-pressed', String(dark)); toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`); toggle.textContent = dark ? '☀' : '◐'; document.querySelector('meta[name="theme-color"]').content = dark ? '#111a24' : '#f6f8fc'; try { localStorage.setItem('profile-theme', dark ? 'dark' : 'light') } catch { } } setTheme(saved === 'dark'); toggle.addEventListener('click', () => setTheme(root.dataset.theme !== 'dark'));</script>
 </body>
+
 </html>
